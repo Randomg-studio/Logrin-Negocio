@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Conexión de WhatsApp</title>
+<style>
+:root{--fondo:#102449;--texto:#fff;--suave:rgba(255,255,255,.82);--ok:#2BC48A;--mal:#F5A524}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--fondo);color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px;text-align:center}
+main{max-width:440px}.ic{font-size:44px;line-height:1;margin-bottom:14px}h1{font-size:22px;margin:0 0 10px}p{margin:0 0 12px;color:var(--suave);line-height:1.5}
+.ok h1{color:var(--ok)}.mal h1{color:var(--mal)}
+</style></head>
+<body><main id="m"><div class="ic">⏳</div><h1>Revisando…</h1></main>
+<script>
+// R-230: el negocio llega aquí al terminar de conectar su WhatsApp en Zernio. Solo muestra el resultado: no guarda ni envía nada.
+(function(){var q=new URLSearchParams(location.search),m=document.getElementById('m'),err=q.get('error'),ok=q.get('connected')==='whatsapp'&&!err;
+ var E={connection_cancelled:'Se cerró la ventana de Meta antes de terminar. Vuelve a abrir el enlace y completa todos los pasos.',
+  session_expired:'El enlace venció (dura 60 minutos). Pide uno nuevo a quien te lo envió.',
+  whatsapp_number_already_connected:'Ese número ya está conectado en otra cuenta. Primero hay que desconectarlo allí.',
+  one_whatsapp_per_profile:'Este espacio ya tiene un WhatsApp conectado.',
+  whatsapp_number_pinned_to_profile:'Ese número pertenece a otro espacio.',
+  payment_required:'Falta un pago en la cuenta de conexión. Avísale a quien te envió el enlace.'};
+ function pinta(cl,ic,t,ps){m.className=cl;m.textContent='';var d=document.createElement('div');d.className='ic';d.textContent=ic;m.appendChild(d);
+  var h=document.createElement('h1');h.textContent=t;m.appendChild(h);ps.forEach(function(x){var p=document.createElement('p');p.textContent=x;m.appendChild(p)})}
+ if(ok)pinta('ok','✅','¡Listo! Tu WhatsApp quedó conectado',['Ya puedes cerrar esta ventana. Tu asistente empezará a responder cuando terminemos la revisión; te avisaremos.','Sigue usando tu WhatsApp como siempre. Si respondes tú desde el celular, el asistente se calla en esa conversación por 12 horas.']);
+ else pinta('mal','⚠️','No se completó la conexión',[E[err]||'Algo no salió bien. Vuelve a abrir el enlace o avísale a quien te lo envió.']);
+ try{history.replaceState(null,'',location.pathname)}catch(e){}
+})();
+</script></body></html>
